@@ -201,4 +201,6 @@ Provide `DATABASE_URL` when Render prompts for it. It must point to a reachable 
 
 The service automatically allows its Render origin for same-origin UI requests. Set `CORS_ORIGIN` in Render only when additional web origins need API access. `OPENAI_API_KEY` is optional; without it, Genie uses the deterministic local mode.
 
+For an existing Render service configured manually instead of through the Blueprint, use the repository root as the root directory, set the build command to `npm ci && npm run build`, and the start command to `npm run start:render`. Add a hosted `DATABASE_URL` before deploying; the service URL alone does not provide a database.
+
 For a separate Vercel frontend, set `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_MCP_URL` to the public Render service URL.
