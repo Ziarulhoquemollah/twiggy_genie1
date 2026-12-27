@@ -1,18 +1,20 @@
 services:
   - type: web
-    name: twiggy-genie-api
-    env: docker
-    dockerfilePath: ./apps/api/Dockerfile
+    name: twiggy-genie
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:render
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
         sync: false
       - key: JWT_SECRET
         generateValue: true
-      - key: CORS_ORIGIN
-        sync: false
-      - key: OPENAI_API_KEY
-        sync: false
+      - key: ADMIN_EMAIL
+        value: admin@twiggy.dev
+      - key: ADMIN_PASSWORD
+        generateValue: true
       - key: GENIE_MODE
         value: auto
       - key: ORDER_SIM_ENABLED

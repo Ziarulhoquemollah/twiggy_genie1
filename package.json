@@ -12,6 +12,7 @@
     "predev": "npm run db:generate && npm run build --workspace=@twiggy/shared && npm run build --workspace=@twiggy/genie-agent && npm run build --workspace=@twiggy/api",
     "dev": "tsx scripts/start-unified.ts",
     "start": "tsx scripts/start-unified.ts",
+    "start:render": "npm run db:push && npm run db:seed && npm run start",
     "dev:api": "npm run dev --workspace=@twiggy/api",
     "dev:mcp": "npm run dev --workspace=@twiggy/mcp-server",
     "dev:web": "npm run dev --workspace=@twiggy/web",

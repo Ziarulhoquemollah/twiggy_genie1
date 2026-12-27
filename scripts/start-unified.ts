@@ -5,13 +5,15 @@ import { createApp } from '../apps/api/dist/app.js';
 import { prisma } from '../apps/api/dist/db.js';
 import { startOrderSimulator, stopOrderSimulator } from '../apps/api/dist/simulator/orderSimulator.js';
 
-const PORT = Number(process.env.UNIFIED_PORT ?? 3000);
+const PORT = Number(process.env.UNIFIED_PORT ?? process.env.PORT ?? 3000);
 const dev = process.env.NODE_ENV !== 'production';
 
 // Point internal Genie MCP client to this unified single localhost origin
 process.env.MCP_SERVER_URL = `http://127.0.0.1:${PORT}/mcp`;
 
 async function main() {
+  await prisma.$connect();
+
   const webDir = path.resolve(process.cwd(), 'apps/web');
   const nextApp = next({ dev, dir: webDir });
   const handle = nextApp.getRequestHandler();

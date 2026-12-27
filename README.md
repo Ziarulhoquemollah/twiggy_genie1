@@ -194,7 +194,11 @@ docker compose up --build
 ```
 Starts PostgreSQL 16 (with healthcheck), Express API + `/mcp` (`:4000`), and Next.js 15+ frontend (`:3000`).
 
-### Production Cloud Setup
-- **PostgreSQL**: Neon or Supabase (`DATABASE_URL`).
-- **Backend + MCP (`apps/api`)**: Render (using included [render.yaml](file:///c:/Users/HP/Downloads/antigravity%20project/render.yaml)) or Railway. Health check: `/health`. Ensure `JWT_SECRET`, `CORS_ORIGIN`, and `DATABASE_URL` are set as secrets.
-- **Frontend (`apps/web`)**: Vercel with `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_MCP_URL` pointing to the deployed backend HTTPS URL.
+### Render (Full-Stack)
+Create a Blueprint from this repository and use the included [render.yaml](./render.yaml). It deploys the Next.js UI, REST API, and MCP endpoint together on one Render web service. The build pins Node.js using [.node-version](./.node-version), and the start command applies the Prisma schema and imports the dataset before starting the server.
+
+Provide `DATABASE_URL` when Render prompts for it. It must point to a reachable hosted PostgreSQL database (for example, Render PostgreSQL, Neon, or Supabase); the local `.local-pg` database is not available to Render. The Blueprint generates `JWT_SECRET` and `ADMIN_PASSWORD`. After deployment, verify the service at `/health`.
+
+The service automatically allows its Render origin for same-origin UI requests. Set `CORS_ORIGIN` in Render only when additional web origins need API access. `OPENAI_API_KEY` is optional; without it, Genie uses the deterministic local mode.
+
+For a separate Vercel frontend, set `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_MCP_URL` to the public Render service URL.

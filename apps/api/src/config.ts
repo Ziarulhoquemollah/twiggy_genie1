@@ -3,10 +3,13 @@ import 'dotenv/config';
 export const config = {
   port: Number(process.env.PORT ?? 4000),
   mcpPort: Number(process.env.MCP_PORT ?? 4001),
-  corsOrigins: (process.env.CORS_ORIGIN ?? 'http://localhost:3000')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean),
+  corsOrigins: [
+    ...(process.env.CORS_ORIGIN ?? 'http://localhost:3000')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean),
+    ...(process.env.RENDER_EXTERNAL_URL ? [process.env.RENDER_EXTERNAL_URL] : []),
+  ],
   jwtSecret: process.env.JWT_SECRET ?? 'twiggy-genie-dev-secret-change-in-production',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '7d',
   confirmationTtlSeconds: Math.max(30, Number(process.env.CONFIRMATION_TTL_SECONDS ?? 300)),
