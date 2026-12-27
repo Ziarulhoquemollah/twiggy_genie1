@@ -1,0 +1,41 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Twiggy Genie - AI-Powered Food Ordering Platform Using Model Context Protocol (MCP)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run db:generate && npm run build --workspace=@twiggy/shared && npm run build --workspace=@twiggy/genie-agent && npm run build --workspace=@twiggy/api && npm run build --workspace=@twiggy/mcp-server && npm run build --workspace=@twiggy/web",
+    "predev": "npm run db:generate && npm run build --workspace=@twiggy/shared && npm run build --workspace=@twiggy/genie-agent && npm run build --workspace=@twiggy/api",
+    "dev": "tsx scripts/start-unified.ts",
+    "start": "tsx scripts/start-unified.ts",
+    "dev:api": "npm run dev --workspace=@twiggy/api",
+    "dev:mcp": "npm run dev --workspace=@twiggy/mcp-server",
+    "dev:web": "npm run dev --workspace=@twiggy/web",
+    "db:local": "tsx scripts/start-local-db.ts",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "tsx scripts/import-dataset.ts",
+    "db:studio": "prisma studio",
+    "eval": "tsx scripts/evaluate.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "npm run typecheck --workspace=@twiggy/shared && npm run typecheck --workspace=@twiggy/api && npm run typecheck --workspace=@twiggy/mcp-server && npm run typecheck --workspace=@twiggy/genie-agent"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "prisma": "^6.6.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.1.1"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.6.0",
+    "dotenv": "^16.4.7",
+    "embedded-postgres": "^17.5.0-beta.10"
+  }
+}

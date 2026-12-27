@@ -1,0 +1,10 @@
+node_modules
+.next
+dist
+.env
+.env.local
+.local-pg
+*.log
+coverage
+evaluation-results.json.tmp
+*.tsbuildinfo

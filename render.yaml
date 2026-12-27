@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: twiggy-genie-api
+    env: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GENIE_MODE
+        value: auto
+      - key: ORDER_SIM_ENABLED
+        value: "true"
+      - key: ORDER_SIM_INTERVAL_MS
+        value: "15000"
+      - key: RESTAURANT_HOURS_MODE
+        value: strict

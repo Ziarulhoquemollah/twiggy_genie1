@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --brand-orange: #FC8019;
+  --brand-orange-dark: #E06B0A;
+  --brand-charcoal: #171717;
+  --brand-cream: #FFF9F2;
+  --brand-veg: #16A34A;
+}
+
+html,
+body {
+  background-color: #FFF9F2;
+  color: #171717;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #e5d8c8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d1bfa8;
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.animate-pulse-soft {
+  animation: pulseSoft 1.8s ease-in-out infinite;
+}

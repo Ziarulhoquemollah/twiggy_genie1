@@ -1,0 +1,14 @@
+{
+  "installCommand": "npm ci --prefix ../..",
+  "buildCommand": "npm run build --prefix ../..",
+  "rewrites": [
+    {
+      "source": "/health",
+      "destination": "/api/health"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    }
+  ]
+}
